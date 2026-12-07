@@ -1,18 +1,71 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X, Calendar, CheckCircle } from 'lucide-react';
+import { getBookedHoursByDate } from '../../utils/supabase';
 import './BookingModal.css';
 
+const TIME_SLOTS = [
+  '08:00',
+  '09:00',
+  '10:00',
+  '11:00',
+  '12:00',
+  '13:00',
+  '14:00',
+  '15:00',
+  '16:00',
+  '17:00',
+];
+
+const getTodayString = () => {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+
 const BookingModal = ({ isOpen, onClose, onSubmitBooking }) => {
+  const todayStr = getTodayString();
   const [formData, setFormData] = useState({
     nombre: '',
     empresa: '',
     whatsapp: '',
     correo: '',
     especialidad: 'Ingeniería Eléctrica (RETIE)',
-    fechaHora: '',
+    fecha: todayStr,
+    hora: '',
   });
+  const [bookedHours, setBookedHours] = useState(new Set());
+  const [loadingHours, setLoadingHours] = useState(false);
   const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
+
+  const availableHours = TIME_SLOTS.filter((slot) => !bookedHours.has(slot));
+
+  useEffect(() => {
+    if (!isOpen || !formData.fecha) return;
+
+    let active = true;
+    setLoadingHours(true);
+
+    getBookedHoursByDate(formData.fecha)
+      .then((booked) => {
+        if (!active) return;
+        setBookedHours(booked);
+        const firstFree = TIME_SLOTS.find((slot) => !booked.has(slot)) || '';
+        setFormData((prev) => ({
+          ...prev,
+          hora: booked.has(prev.hora) || !prev.hora ? firstFree : prev.hora,
+        }));
+      })
+      .finally(() => {
+        if (active) setLoadingHours(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isOpen, formData.fecha]);
 
   if (!isOpen) return null;
 
@@ -23,6 +76,8 @@ const BookingModal = ({ isOpen, onClose, onSubmitBooking }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!formData.hora) return;
+
     setStatus('loading');
     setErrorMsg('');
 
@@ -152,44 +207,72 @@ const BookingModal = ({ isOpen, onClose, onSubmitBooking }) => {
                 </div>
               </div>
 
+              <div className="modal-field">
+                <label htmlFor="especialidad" className="modal-label">
+                  Especialidad
+                </label>
+                <select
+                  id="especialidad"
+                  name="especialidad"
+                  value={formData.especialidad}
+                  onChange={handleChange}
+                  className="modal-input"
+                >
+                  <option value="Ingeniería Eléctrica (RETIE)">
+                    Ingeniería Eléctrica (RETIE)
+                  </option>
+                  <option value="Energía Solar Fotovoltaica">
+                    Energía Solar Fotovoltaica
+                  </option>
+                  <option value="Climatización y Refrigeración (HVAC)">
+                    Climatización y Refrigeración (HVAC)
+                  </option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+
               <div className="modal-row">
                 <div className="modal-field">
-                  <label htmlFor="especialidad" className="modal-label">
-                    Especialidad
-                  </label>
-                  <select
-                    id="especialidad"
-                    name="especialidad"
-                    value={formData.especialidad}
-                    onChange={handleChange}
-                    className="modal-input"
-                  >
-                    <option value="Ingeniería Eléctrica (RETIE)">
-                      Ingeniería Eléctrica (RETIE)
-                    </option>
-                    <option value="Energía Solar Fotovoltaica">
-                      Energía Solar Fotovoltaica
-                    </option>
-                    <option value="Climatización y Refrigeración (HVAC)">
-                      Climatización y Refrigeración (HVAC)
-                    </option>
-                    <option value="Otro">Otro</option>
-                  </select>
-                </div>
-
-                <div className="modal-field">
-                  <label htmlFor="fechaHora" className="modal-label">
-                    Fecha y hora preferida
+                  <label htmlFor="fecha" className="modal-label">
+                    Fecha
                   </label>
                   <input
-                    id="fechaHora"
-                    name="fechaHora"
-                    type="datetime-local"
+                    id="fecha"
+                    name="fecha"
+                    type="date"
+                    min={todayStr}
                     required
-                    value={formData.fechaHora}
+                    value={formData.fecha}
                     onChange={handleChange}
                     className="modal-input"
                   />
+                </div>
+
+                <div className="modal-field">
+                  <label htmlFor="hora" className="modal-label">
+                    Hora disponible (8:00 - 17:00)
+                  </label>
+                  <select
+                    id="hora"
+                    name="hora"
+                    required
+                    disabled={loadingHours || availableHours.length === 0}
+                    value={formData.hora}
+                    onChange={handleChange}
+                    className="modal-input"
+                  >
+                    {loadingHours ? (
+                      <option value="">Cargando horarios...</option>
+                    ) : availableHours.length === 0 ? (
+                      <option value="">Sin horarios disponibles</option>
+                    ) : (
+                      availableHours.map((slot) => (
+                        <option key={slot} value={slot}>
+                          {slot}
+                        </option>
+                      ))
+                    )}
+                  </select>
                 </div>
               </div>
 
@@ -199,7 +282,11 @@ const BookingModal = ({ isOpen, onClose, onSubmitBooking }) => {
 
               <button
                 type="submit"
-                disabled={status === 'loading'}
+                disabled={
+                  status === 'loading' ||
+                  loadingHours ||
+                  availableHours.length === 0
+                }
                 className="modal-submit"
               >
                 {status === 'loading'
