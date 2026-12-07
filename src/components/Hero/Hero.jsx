@@ -18,15 +18,28 @@ const Hero = ({ onOpenBooking }) => {
           </p>
 
           <h1 className="hero-title hero-stagger">
-            Tu ingeniería es el{' '}
-            <span className="hero-title-accent">Algoritmo</span>
+            Digitalizamos tu empresa.{' '}
+            <span className="hero-title-accent">
+              Automatizamos tu crecimiento.
+            </span>
           </h1>
 
-          <p className="hero-description hero-stagger">
-            Construimos instrumentos digitales para empresas de ingeniería
-            eléctrica, energía solar y climatización en Colombia. Posicionamiento
-            en Google, filtración inteligente y cierre directo por WhatsApp.
-          </p>
+          <div className="hero-description hero-stagger">
+            <p>
+              Desarrollamos páginas web profesionales, automatizaciones
+              inteligentes y soluciones digitales personalizadas para empresas de
+              todos los sectores.
+            </p>
+            <p>
+              Potenciamos tu presencia en Google, optimizamos tus procesos,
+              facilitamos la captación de clientes y reducimos las tareas
+              manuales mediante tecnología e inteligencia artificial.
+            </p>
+            <p className="hero-description-highlight">
+              Más visibilidad. Menos trabajo manual. Más oportunidades de
+              negocio.
+            </p>
+          </div>
 
           <div className="hero-actions hero-stagger">
             <button
