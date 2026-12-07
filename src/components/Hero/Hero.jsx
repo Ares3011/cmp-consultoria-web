@@ -1,8 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
-import { WHATSAPP_URL } from '../../utils/constants';
 import './Hero.css';
 
-const Hero = () => {
+const Hero = ({ onOpenBooking }) => {
   return (
     <section id="hero" className="hero">
       <img
@@ -30,15 +29,14 @@ const Hero = () => {
           </p>
 
           <div className="hero-actions hero-stagger">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={onOpenBooking}
               className="hero-btn-primary"
             >
               <span>Reserva una llamada</span>
               <ArrowUpRight className="hero-btn-icon" />
-            </a>
+            </button>
 
             <a href="#archivo" className="hero-btn-secondary">
               Ver vistas previas

@@ -7,12 +7,15 @@ import FeaturesSection from './components/FeaturesSection/FeaturesSection';
 import ManifestoSection from './components/ManifestoSection/ManifestoSection';
 import IndustryArchive from './components/IndustryArchive/IndustryArchive';
 import Footer from './components/Footer/Footer';
+import BookingModal from './components/BookingModal/BookingModal';
+import { createCallBooking } from './utils/supabase';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const App = () => {
   const rootRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);
@@ -50,14 +53,22 @@ const App = () => {
 
   return (
     <div ref={rootRef}>
-      <Navbar scrolled={scrolled} />
+      <Navbar
+        scrolled={scrolled}
+        onOpenBooking={() => setIsBookingOpen(true)}
+      />
       <main>
-        <Hero />
+        <Hero onOpenBooking={() => setIsBookingOpen(true)} />
         <FeaturesSection />
         <ManifestoSection />
         <IndustryArchive />
       </main>
       <Footer />
+      <BookingModal
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
+        onSubmitBooking={createCallBooking}
+      />
     </div>
   );
 };

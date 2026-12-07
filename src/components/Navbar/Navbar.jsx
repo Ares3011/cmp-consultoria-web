@@ -1,8 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
-import { WHATSAPP_URL } from '../../utils/constants';
 import './Navbar.css';
 
-const Navbar = ({ scrolled }) => {
+const Navbar = ({ scrolled, onOpenBooking }) => {
   return (
     <header className="navbar-header">
       <nav
@@ -33,15 +32,14 @@ const Navbar = ({ scrolled }) => {
           </a>
         </div>
 
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={onOpenBooking}
           className={`navbar-cta ${scrolled ? 'navbar-cta-scrolled' : ''}`}
         >
           <span>Reserva una llamada</span>
           <ArrowUpRight className="navbar-cta-icon" />
-        </a>
+        </button>
       </nav>
     </header>
   );
