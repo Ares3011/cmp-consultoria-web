@@ -73,6 +73,10 @@
 .hero-description-highlight {
   font-weight: 600;
   color: #FFFFFF;
+  background: rgba(74, 144, 226, 0.16);
+  border-left: 4px solid #4A90E2;
+  padding: 12px 16px;
+  border-radius: 8px;
 }
 
 .hero-actions {
