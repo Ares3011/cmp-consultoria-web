@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Settings, Rocket } from 'lucide-react';
 import './Hero.css';
 
 const Hero = ({ onOpenBooking }) => {
@@ -35,10 +35,31 @@ const Hero = ({ onOpenBooking }) => {
               facilitamos la captación de clientes y reducimos las tareas
               manuales mediante tecnología e inteligencia artificial.
             </p>
-            <p className="hero-description-highlight">
-              Más visibilidad. Menos trabajo manual. Más oportunidades de
-              negocio.
-            </p>
+          </div>
+
+          <div className="hero-pillars hero-stagger">
+            <div className="hero-pillar">
+              <span className="hero-pillar-icon-box">
+                <BarChart3 className="hero-pillar-icon" />
+              </span>
+              <span className="hero-pillar-text">Más visibilidad</span>
+            </div>
+
+            <div className="hero-pillar">
+              <span className="hero-pillar-icon-box">
+                <Settings className="hero-pillar-icon" />
+              </span>
+              <span className="hero-pillar-text">Menos trabajo manual</span>
+            </div>
+
+            <div className="hero-pillar">
+              <span className="hero-pillar-icon-box">
+                <Rocket className="hero-pillar-icon" />
+              </span>
+              <span className="hero-pillar-text">
+                Más oportunidades de negocio
+              </span>
+            </div>
           </div>
 
           <div className="hero-actions hero-stagger">
