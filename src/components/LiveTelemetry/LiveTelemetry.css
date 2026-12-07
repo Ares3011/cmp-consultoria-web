@@ -1,5 +1,5 @@
 .telemetry-card {
-  background: #212529;
+  background: #08224B;
   color: #FFFFFF;
   border-radius: 12px;
   padding: 24px;
@@ -30,14 +30,14 @@
   gap: 8px;
   font-size: 14px;
   font-weight: 600;
-  color: #4A90E2;
+  color: #005BEE;
 }
 
 .telemetry-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #4A90E2;
+  background: #005BEE;
   display: inline-block;
 }
 
@@ -62,7 +62,7 @@
 .telemetry-cmd-icon {
   width: 16px;
   height: 16px;
-  color: #4A90E2;
+  color: #005BEE;
 }
 
 .telemetry-output {
@@ -72,7 +72,7 @@
 }
 
 .telemetry-prompt {
-  color: #4A90E2;
+  color: #005BEE;
   margin-right: 8px;
 }
 
@@ -80,7 +80,7 @@
   display: inline-block;
   width: 8px;
   height: 16px;
-  background: #4A90E2;
+  background: #005BEE;
   margin-left: 4px;
   vertical-align: middle;
 }
@@ -112,6 +112,6 @@
 }
 
 .telemetry-stat-accent {
-  color: #4A90E2;
+  color: #005BEE;
   font-weight: 600;
 }

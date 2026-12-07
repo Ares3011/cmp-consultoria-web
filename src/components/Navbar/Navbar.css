@@ -18,7 +18,7 @@
   gap: 24px;
   padding: 8px 24px;
   border-radius: 12px;
-  background: rgba(33, 37, 41, 0.75);
+  background: rgba(8, 34, 75, 0.75);
   backdrop-filter: blur(12px);
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -27,7 +27,7 @@
 
 .navbar-scrolled {
   background: rgba(255, 255, 255, 0.95);
-  color: #212529;
+  color: #08224B;
   border-color: #E9ECEF;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
@@ -57,7 +57,7 @@
 }
 
 .navbar-link:hover {
-  color: #4A90E2;
+  color: #005BEE;
 }
 
 .navbar-cta {
@@ -68,15 +68,15 @@
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
-  background: #4A90E2;
+  background: #005BEE;
   color: #FFFFFF;
   transition: all 0.3s ease;
 }
 
 .navbar-cta:hover {
-  background: #357ABD;
+  background: #08224B;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 91, 238, 0.3);
 }
 
 .navbar-cta-icon {

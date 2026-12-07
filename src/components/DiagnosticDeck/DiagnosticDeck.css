@@ -27,13 +27,13 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #4A90E2;
+  color: #005BEE;
 }
 
 .diagnostic-icon {
   width: 18px;
   height: 18px;
-  color: #4A90E2;
+  color: #005BEE;
 }
 
 .diagnostic-stack {
@@ -84,13 +84,13 @@
 .diagnostic-tag {
   font-size: 14px;
   font-weight: 600;
-  color: #4A90E2;
+  color: #005BEE;
 }
 
 .diagnostic-metric {
   font-size: 14px;
   font-weight: 400;
-  color: #212529;
+  color: #08224B;
   background: #F8F9FA;
   padding: 4px 8px;
   border-radius: 8px;
@@ -99,7 +99,7 @@
 .diagnostic-title {
   font-size: 18px;
   font-weight: 600;
-  color: #212529;
+  color: #08224B;
   margin-bottom: 8px;
 }
 

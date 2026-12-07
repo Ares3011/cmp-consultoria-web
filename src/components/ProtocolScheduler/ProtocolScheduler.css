@@ -26,19 +26,19 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #4A90E2;
+  color: #005BEE;
 }
 
 .scheduler-icon {
   width: 18px;
   height: 18px;
-  color: #4A90E2;
+  color: #005BEE;
 }
 
 .scheduler-title {
   font-size: 18px;
   font-weight: 600;
-  color: #212529;
+  color: #08224B;
   margin-bottom: 8px;
 }
 
@@ -66,15 +66,15 @@
   font-weight: 600;
   border: 1px solid #E9ECEF;
   background: #F8F9FA;
-  color: #212529;
+  color: #08224B;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .scheduler-day-active {
-  background: #4A90E2;
+  background: #005BEE;
   color: #FFFFFF;
-  border-color: #4A90E2;
+  border-color: #005BEE;
 }
 
 .scheduler-footer {
@@ -93,11 +93,11 @@
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
-  background: #212529;
+  background: #08224B;
   color: #FFFFFF;
   transition: all 0.3s ease;
 }
 
 .scheduler-save-active {
-  background: #4A90E2;
+  background: #005BEE;
 }
