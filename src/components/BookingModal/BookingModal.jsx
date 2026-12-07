@@ -173,6 +173,7 @@ const BookingModal = ({ isOpen, onClose, onSubmitBooking }) => {
                     <option value="Climatización y Refrigeración (HVAC)">
                       Climatización y Refrigeración (HVAC)
                     </option>
+                    <option value="Otro">Otro</option>
                   </select>
                 </div>
 
