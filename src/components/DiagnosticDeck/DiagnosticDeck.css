@@ -1,0 +1,111 @@
+.diagnostic-card {
+  background: #FFFFFF;
+  border: 1px solid #E9ECEF;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.diagnostic-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.diagnostic-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.diagnostic-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #4A90E2;
+}
+
+.diagnostic-icon {
+  width: 18px;
+  height: 18px;
+  color: #4A90E2;
+}
+
+.diagnostic-stack {
+  position: relative;
+  height: 224px;
+  width: 100%;
+}
+
+.diagnostic-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: #FFFFFF;
+  border: 1px solid #E9ECEF;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.6s ease;
+}
+
+.diagnostic-pos-0 {
+  transform: translateY(0) scale(1);
+  z-index: 3;
+  opacity: 1;
+}
+
+.diagnostic-pos-1 {
+  transform: translateY(16px) scale(0.95);
+  z-index: 2;
+  opacity: 0.72;
+}
+
+.diagnostic-pos-2 {
+  transform: translateY(32px) scale(0.9);
+  z-index: 1;
+  opacity: 0.42;
+}
+
+.diagnostic-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.diagnostic-tag {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4A90E2;
+}
+
+.diagnostic-metric {
+  font-size: 14px;
+  font-weight: 400;
+  color: #212529;
+  background: #F8F9FA;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.diagnostic-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 8px;
+}
+
+.diagnostic-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: #6C757D;
+  line-height: 1.5;
+}

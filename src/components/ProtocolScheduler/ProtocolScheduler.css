@@ -1,0 +1,103 @@
+.scheduler-card {
+  background: #FFFFFF;
+  border: 1px solid #E9ECEF;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.scheduler-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.scheduler-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scheduler-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #4A90E2;
+}
+
+.scheduler-icon {
+  width: 18px;
+  height: 18px;
+  color: #4A90E2;
+}
+
+.scheduler-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 8px;
+}
+
+.scheduler-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: #6C757D;
+  margin-bottom: 24px;
+}
+
+.scheduler-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.scheduler-day {
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #E9ECEF;
+  background: #F8F9FA;
+  color: #212529;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.scheduler-day-active {
+  background: #4A90E2;
+  color: #FFFFFF;
+  border-color: #4A90E2;
+}
+
+.scheduler-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scheduler-status {
+  font-size: 14px;
+  color: #6C757D;
+}
+
+.scheduler-save-badge {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #212529;
+  color: #FFFFFF;
+  transition: all 0.3s ease;
+}
+
+.scheduler-save-active {
+  background: #4A90E2;
+}
